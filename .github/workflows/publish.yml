@@ -1,0 +1,49 @@
+﻿name: Publish Lahja Community to PyPI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - name: Stage approved frozen archives
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cp release-artifacts/lahja_nlp-0.1.0a4-py3-none-any.whl dist/
+          cp release-artifacts/lahja_nlp-0.1.0a4.tar.gz dist/
+          echo 'fe4fdec11c3c6bc750e8f29fb18b60f4c9897f903160a3814e1d3e1bf007ee3e  dist/lahja_nlp-0.1.0a4-py3-none-any.whl' | sha256sum --check --strict
+          echo 'a0d2a801fb6ba8ea140c1f0a1feb078fede56576f059d8b746bae50a055171f1  dist/lahja_nlp-0.1.0a4.tar.gz' | sha256sum --check --strict
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lahja-nlp-0.1.0a4-dist
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: lahja-nlp-0.1.0a4-dist
+          path: dist
+      - name: Verify approved artifact hashes
+        run: |
+          set -euo pipefail
+          echo 'fe4fdec11c3c6bc750e8f29fb18b60f4c9897f903160a3814e1d3e1bf007ee3e  dist/lahja_nlp-0.1.0a4-py3-none-any.whl' | sha256sum --check --strict
+          echo 'a0d2a801fb6ba8ea140c1f0a1feb078fede56576f059d8b746bae50a055171f1  dist/lahja_nlp-0.1.0a4.tar.gz' | sha256sum --check --strict
+      - uses: pypa/gh-action-pypi-publish@ed0c53931b1dc9bd32cbe73a98c7f6766f8a527e
+        with:
+          packages-dir: dist/
