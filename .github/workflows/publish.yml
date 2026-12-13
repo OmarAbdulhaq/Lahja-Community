@@ -44,6 +44,6 @@ jobs:
           set -euo pipefail
           echo 'fe4fdec11c3c6bc750e8f29fb18b60f4c9897f903160a3814e1d3e1bf007ee3e  dist/lahja_nlp-0.1.0a4-py3-none-any.whl' | sha256sum --check --strict
           echo 'a0d2a801fb6ba8ea140c1f0a1feb078fede56576f059d8b746bae50a055171f1  dist/lahja_nlp-0.1.0a4.tar.gz' | sha256sum --check --strict
-      - uses: pypa/gh-action-pypi-publish@ed0c53931b1dc9bd32cbe73a98c7f6766f8a527e
+      - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
         with:
           packages-dir: dist/
