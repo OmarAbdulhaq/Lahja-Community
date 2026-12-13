@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lahja-nlp"
+version = "0.1.0a4"
+description = "Offline Arabic text preprocessing, taxonomy and local dialect inference"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = []
+
+[project.scripts]
+lahja = "lahja.cli:main"
+lahja-nlp = "lahja.cli:main"
+
+[project.optional-dependencies]
+portable = ["numpy==2.3.5", "scipy==1.16.3", "scikit-learn==1.8.0"]
+onnx-cpu = ["onnxruntime==1.24.4", "numpy==2.3.5", "tokenizers==0.23.3"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lahja"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"configs/taxonomy.yaml" = "lahja/data/integration/taxonomy.yaml"

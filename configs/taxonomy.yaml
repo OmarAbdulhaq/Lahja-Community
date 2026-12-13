@@ -1,0 +1,329 @@
+{
+  "version": "1",
+  "labels": [
+    {
+      "id": "levantine",
+      "en": "Levantine",
+      "ar": "شامي",
+      "kind": "region"
+    },
+    {
+      "id": "palestinian",
+      "en": "Palestinian",
+      "ar": "فلسطيني",
+      "kind": "country",
+      "country": "PS",
+      "parents": [
+        "levantine"
+      ]
+    },
+    {
+      "id": "jordanian",
+      "en": "Jordanian",
+      "ar": "أردني",
+      "kind": "country",
+      "country": "JO",
+      "parents": [
+        "levantine"
+      ]
+    },
+    {
+      "id": "syrian",
+      "en": "Syrian",
+      "ar": "سوري",
+      "kind": "country",
+      "country": "SY",
+      "parents": [
+        "levantine"
+      ]
+    },
+    {
+      "id": "lebanese",
+      "en": "Lebanese",
+      "ar": "لبناني",
+      "kind": "country",
+      "country": "LB",
+      "parents": [
+        "levantine"
+      ]
+    },
+    {
+      "id": "gulf_arabian",
+      "en": "Gulf and Arabian Peninsula",
+      "ar": "خليجي وجزيري",
+      "kind": "region"
+    },
+    {
+      "id": "saudi",
+      "en": "Saudi",
+      "ar": "سعودي",
+      "kind": "country",
+      "country": "SA",
+      "parents": [
+        "gulf_arabian"
+      ]
+    },
+    {
+      "id": "emirati",
+      "en": "Emirati",
+      "ar": "إماراتي",
+      "kind": "country",
+      "country": "AE",
+      "parents": [
+        "gulf_arabian"
+      ]
+    },
+    {
+      "id": "qatari",
+      "en": "Qatari",
+      "ar": "قطري",
+      "kind": "country",
+      "country": "QA",
+      "parents": [
+        "gulf_arabian"
+      ]
+    },
+    {
+      "id": "kuwaiti",
+      "en": "Kuwaiti",
+      "ar": "كويتي",
+      "kind": "country",
+      "country": "KW",
+      "parents": [
+        "gulf_arabian"
+      ]
+    },
+    {
+      "id": "bahraini",
+      "en": "Bahraini",
+      "ar": "بحريني",
+      "kind": "country",
+      "country": "BH",
+      "parents": [
+        "gulf_arabian"
+      ]
+    },
+    {
+      "id": "omani",
+      "en": "Omani",
+      "ar": "عماني",
+      "kind": "country",
+      "country": "OM",
+      "parents": [
+        "gulf_arabian"
+      ]
+    },
+    {
+      "id": "yemeni",
+      "en": "Yemeni",
+      "ar": "يمني",
+      "kind": "country",
+      "country": "YE",
+      "parents": [
+        "gulf_arabian"
+      ]
+    },
+    {
+      "id": "mesopotamian",
+      "en": "Mesopotamian",
+      "ar": "رافدي",
+      "kind": "region"
+    },
+    {
+      "id": "iraqi",
+      "en": "Iraqi",
+      "ar": "عراقي",
+      "kind": "country",
+      "country": "IQ",
+      "parents": [
+        "mesopotamian",
+        "gulf_arabian"
+      ]
+    },
+    {
+      "id": "nile_valley",
+      "en": "Nile Valley and related",
+      "ar": "وادي النيل",
+      "kind": "region"
+    },
+    {
+      "id": "egyptian",
+      "en": "Egyptian",
+      "ar": "مصري",
+      "kind": "country",
+      "country": "EG",
+      "parents": [
+        "nile_valley"
+      ]
+    },
+    {
+      "id": "sudanese",
+      "en": "Sudanese",
+      "ar": "سوداني",
+      "kind": "country",
+      "country": "SD",
+      "parents": [
+        "nile_valley",
+        "sudanic"
+      ]
+    },
+    {
+      "id": "maghrebi",
+      "en": "Maghrebi",
+      "ar": "مغاربي",
+      "kind": "region"
+    },
+    {
+      "id": "moroccan",
+      "en": "Moroccan",
+      "ar": "مغربي",
+      "kind": "country",
+      "country": "MA",
+      "parents": [
+        "maghrebi"
+      ]
+    },
+    {
+      "id": "algerian",
+      "en": "Algerian",
+      "ar": "جزائري",
+      "kind": "country",
+      "country": "DZ",
+      "parents": [
+        "maghrebi"
+      ]
+    },
+    {
+      "id": "tunisian",
+      "en": "Tunisian",
+      "ar": "تونسي",
+      "kind": "country",
+      "country": "TN",
+      "parents": [
+        "maghrebi"
+      ]
+    },
+    {
+      "id": "libyan",
+      "en": "Libyan",
+      "ar": "ليبي",
+      "kind": "country",
+      "country": "LY",
+      "parents": [
+        "maghrebi",
+        "nile_valley"
+      ]
+    },
+    {
+      "id": "mauritanian",
+      "en": "Mauritanian",
+      "ar": "موريتاني",
+      "kind": "country",
+      "country": "MR",
+      "parents": [
+        "maghrebi"
+      ]
+    },
+    {
+      "id": "horn_africa",
+      "en": "Horn of Africa and Indian Ocean candidates",
+      "ar": "القرن الأفريقي والمحيط الهندي",
+      "kind": "region"
+    },
+    {
+      "id": "djiboutian",
+      "en": "Djiboutian",
+      "ar": "جيبوتي",
+      "kind": "country",
+      "country": "DJ",
+      "parents": [
+        "horn_africa"
+      ]
+    },
+    {
+      "id": "somali_arabic",
+      "en": "Somali arabic",
+      "ar": "عربية الصومال",
+      "kind": "country",
+      "country": "SO",
+      "parents": [
+        "horn_africa"
+      ]
+    },
+    {
+      "id": "comorian_arabic",
+      "en": "Comorian arabic",
+      "ar": "عربية جزر القمر",
+      "kind": "country",
+      "country": "KM",
+      "parents": [
+        "horn_africa"
+      ]
+    },
+    {
+      "id": "sudanic",
+      "en": "Sudanic",
+      "ar": "سوداني إقليمي",
+      "kind": "region"
+    },
+    {
+      "id": "chadian",
+      "en": "Chadian",
+      "ar": "تشادي",
+      "kind": "country",
+      "country": "TD",
+      "parents": [
+        "sudanic"
+      ]
+    },
+    {
+      "id": "hassaniya",
+      "en": "Hassaniya",
+      "ar": "حسانية",
+      "kind": "subregion",
+      "parents": [
+        "maghrebi",
+        "mauritanian"
+      ]
+    },
+    {
+      "id": "cairene",
+      "en": "Cairene",
+      "ar": "قاهري",
+      "kind": "city",
+      "parents": [
+        "egyptian"
+      ]
+    },
+    {
+      "id": "msa",
+      "en": "Modern Standard Arabic",
+      "ar": "العربية الفصحى المعاصرة",
+      "kind": "register"
+    },
+    {
+      "id": "mixed",
+      "en": "Mixed dialect",
+      "ar": "لهجات مختلطة",
+      "kind": "state"
+    },
+    {
+      "id": "unknown",
+      "en": "Unknown dialect",
+      "ar": "لهجة مجهولة",
+      "kind": "state"
+    },
+    {
+      "id": "insufficient_context",
+      "en": "Insufficient context",
+      "ar": "سياق غير كاف",
+      "kind": "state"
+    },
+    {
+      "id": "non_arabic",
+      "en": "Non-Arabic",
+      "ar": "غير عربي",
+      "kind": "state"
+    }
+  ]
+}
