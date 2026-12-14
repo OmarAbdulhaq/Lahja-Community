@@ -1,6 +1,6 @@
 ﻿# Lahja Community
 
-Lahja provides dependency-free Arabic preprocessing, dialect-preserving normalization, Arabizi rules, translation baselines and a bilingual dialect taxonomy. It also supports optional offline inference from compatible local artifacts. This is a local alpha candidate. Model distribution and publication are pending review.
+Lahja provides dependency-free Arabic preprocessing, dialect-preserving normalization, Arabizi rules, translation baselines and a bilingual dialect taxonomy. It also supports optional offline inference from compatible local artifacts. This is local candidate `0.1.0a5`; it has not been published to PyPI. No trained models or datasets are included. Research model distribution permission is pending.
 
 ## Install the local candidate
 
@@ -8,14 +8,14 @@ Use a fresh environment. The unrelated PyPI event-bus distribution named `lahja`
 
 ```text
 python -m venv .venv
-python -m pip install ./lahja_nlp-0.1.0a3-py3-none-any.whl
+python -m pip install ./lahja_nlp-0.1.0a5-py3-none-any.whl
 lahja --version
 lahja dialects info levantine --json
 lahja preprocess "شــو بدّك تشرب؟"
 lahja normalize "شــو بدّك تشرب؟؟؟" --json
 ```
 
-Run the installation using the environment's Python after activating it. Install runtime dependencies from a prepared cache or your package index, then run offline. The `portable`, `ml`, `transformer`, `onnx-cpu` and `onnx-cuda` wheel extras enable portable sparse, trusted native classical, merged native transformer, ONNX CPU and ONNX CUDA respectively. Install CPU and CUDA ONNX in separate environments. CUDA needs compatible hardware, provider libraries and CUDA/cuDNN. `taxonomy-yaml` is optional for custom non-JSON YAML.
+Run the installation using the environment's Python after activating it. Install runtime dependencies from a prepared cache or your package index, then run offline. Community supports the `portable` extra for portable sparse CPU inference and `onnx-cpu` for ONNX CPU inference. The Research package also registers native classical, transformer and CUDA configurations; those are not Community-supported extras. `taxonomy-yaml` is optional for custom non-JSON YAML.
 
 ```python
 from lahja import Taxonomy, TextPreprocessor
@@ -49,9 +49,11 @@ lahja model verify --model models/lite --backend portable --revision PIN
 lahja predict --model models/lite --backend portable --revision PIN --input texts.jsonl --input-format jsonl --jsonl
 ```
 
+The backend listing distinguishes registered configurations, installed optional dependencies, availability on the current device, and Community-supported configurations. `lahja backends --json` exposes each status separately.
+
 Replace `PIN` with the trusted digest. Native classical loads Joblib and requires explicit trust in its executable payload. Use verified local artifacts and a backend matching their format. Explicit CUDA requests require the requested provider. Geographic scores are uncalibrated. The default policy offers rankings and withholds accepted geographic labels. Label coverage varies by model. See the [prediction schema](docs/prediction-result-schema.md).
 
-The core targets Python 3.11–3.14. Optional runtime availability varies by platform and interpreter. The proposed CI matrix covers Windows, Linux and macOS with runtime extras checked separately. See the release audit accompanying the candidate for actual observed results. Independent validation and geographic calibration are open.
+The core targets Python 3.11–3.14. Optional runtime availability varies by platform and interpreter. Hosted CI, native macOS verification, independent validation and geographic calibration remain open. PyPI publication requires separate approval.
 
 Run `lahja transliterate "n7bb merci 123" --json` for offline Arabizi conversion with alternatives and span provenance. The bundled rules are draft. Learned transliteration models and dictionaries require separate clearance.
 

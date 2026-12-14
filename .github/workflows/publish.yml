@@ -1,4 +1,4 @@
-﻿name: Publish Lahja Community to PyPI
+name: Publish Lahja Community to PyPI
 
 on:
   workflow_dispatch:
@@ -17,13 +17,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          cp release-artifacts/lahja_nlp-0.1.0a4-py3-none-any.whl dist/
-          cp release-artifacts/lahja_nlp-0.1.0a4.tar.gz dist/
-          echo 'fe4fdec11c3c6bc750e8f29fb18b60f4c9897f903160a3814e1d3e1bf007ee3e  dist/lahja_nlp-0.1.0a4-py3-none-any.whl' | sha256sum --check --strict
-          echo 'a0d2a801fb6ba8ea140c1f0a1feb078fede56576f059d8b746bae50a055171f1  dist/lahja_nlp-0.1.0a4.tar.gz' | sha256sum --check --strict
+          cp release-artifacts/lahja_nlp-0.1.0a5-py3-none-any.whl dist/
+          cp release-artifacts/lahja_nlp-0.1.0a5.tar.gz dist/
+          echo '7d031d2758f3d31b57129cb06677f978e4d84b56d1d83118b4011ecadd7e01d7  dist/lahja_nlp-0.1.0a5-py3-none-any.whl' | sha256sum --check --strict
+          echo '1d34bc60a1fd1f2f4226f355577919762c84f85739e24e56aaeab0364a04af72  dist/lahja_nlp-0.1.0a5.tar.gz' | sha256sum --check --strict
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: lahja-nlp-0.1.0a4-dist
+          name: lahja-nlp-0.1.0a5-dist
           path: dist/*
           if-no-files-found: error
           retention-days: 7
@@ -37,13 +37,13 @@ jobs:
     steps:
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
-          name: lahja-nlp-0.1.0a4-dist
+          name: lahja-nlp-0.1.0a5-dist
           path: dist
       - name: Verify approved artifact hashes
         run: |
           set -euo pipefail
-          echo 'fe4fdec11c3c6bc750e8f29fb18b60f4c9897f903160a3814e1d3e1bf007ee3e  dist/lahja_nlp-0.1.0a4-py3-none-any.whl' | sha256sum --check --strict
-          echo 'a0d2a801fb6ba8ea140c1f0a1feb078fede56576f059d8b746bae50a055171f1  dist/lahja_nlp-0.1.0a4.tar.gz' | sha256sum --check --strict
+          echo '7d031d2758f3d31b57129cb06677f978e4d84b56d1d83118b4011ecadd7e01d7  dist/lahja_nlp-0.1.0a5-py3-none-any.whl' | sha256sum --check --strict
+          echo '1d34bc60a1fd1f2f4226f355577919762c84f85739e24e56aaeab0364a04af72  dist/lahja_nlp-0.1.0a5.tar.gz' | sha256sum --check --strict
       - uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
         with:
           packages-dir: dist/

@@ -1,7 +1,9 @@
 """Lightweight UTF-8 command line for local Lahja models and text processing."""
 
 import argparse
+import importlib.util
 import json
+import platform
 import sys
 from collections.abc import Iterator
 from contextlib import redirect_stdout
@@ -280,11 +282,21 @@ def _run(args: argparse.Namespace) -> None:
         return
     if args.command == "backends":
         for backend in backends():
+            installed, available = _backend_runtime_status(backend.identifier, backend.device)
+            row = {
+                **asdict(backend),
+                "registered": True,
+                "installed": installed,
+                "available": available,
+                "community_supported": backend.identifier in {"portable", "onnx-cpu"},
+            }
             if args.json:
-                _print_json(asdict(backend))
+                _print_json(row)
             else:
                 print(
-                    f"{backend.identifier}\t{backend.device}\t{backend.precision}\t{backend.extra}"
+                    f"{backend.identifier}\t{backend.device}\t{backend.precision}"
+                    f"\t{backend.extra}\tregistered\t{_yes_no(installed)}"
+                    f"\t{_yes_no(available)}\t{_yes_no(row['community_supported'])}"
                 )
         return
     taxonomy = Taxonomy.read()
@@ -307,6 +319,43 @@ def _run(args: argparse.Namespace) -> None:
         else:
             for field, value in data.items():
                 print(f"{field}\t{value}")
+
+
+def _yes_no(value: bool) -> str:
+    """Render a backend status as a stable CLI cell."""
+    return "yes" if value else "no"
+
+
+def _backend_runtime_status(identifier: str, device: str) -> tuple[bool, bool]:
+    """Report optional dependency installation and current device availability."""
+    modules = {
+        "portable": ("numpy", "scipy", "sklearn"),
+        "native-classical": ("numpy", "scipy", "sklearn", "joblib"),
+        "native-transformer": ("torch", "transformers", "safetensors", "peft"),
+        "onnx-cpu": ("onnxruntime", "numpy", "tokenizers"),
+        "onnx-cuda": ("onnxruntime", "numpy", "tokenizers"),
+    }[identifier]
+    installed = all(importlib.util.find_spec(name) is not None for name in modules)
+    if not installed:
+        return False, False
+    if device == "cpu":
+        return True, True
+    if identifier == "native-transformer":
+        try:
+            import torch
+
+            return True, bool(torch.cuda.is_available())
+        except (ImportError, OSError, RuntimeError):
+            return True, False
+    if identifier == "onnx-cuda":
+        try:
+            import onnxruntime
+
+            cuda_runtime = "CUDAExecutionProvider" in onnxruntime.get_available_providers()
+            return cuda_runtime, cuda_runtime
+        except (ImportError, OSError, RuntimeError):
+            return True, False
+    return True, platform.system() in {"Windows", "Linux"}
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -5,8 +5,10 @@ from collections.abc import Callable, Iterable, Iterator, Sequence
 from dataclasses import asdict, dataclass, replace
 from functools import partial
 from importlib.metadata import PackageNotFoundError, version
+from importlib.resources import files
 from itertools import islice
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any
 
 from lahja._artifacts import _configuration, _verify
@@ -16,6 +18,9 @@ from lahja.inference.scores import CalibrationStatus, ScoreSpec, ScoreType, Trac
 from lahja.inference.selective import Candidate, Policy, Prediction, Predictor
 from lahja.model_metadata import BackendInfo, ModelMetadata, ModelUse
 from lahja.taxonomy import Taxonomy
+
+# Set only after reviewing the exact portable receipt for distribution.
+_BUNDLED_REVISION: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -189,6 +194,33 @@ class DialectClassifier:
         self._predictor = predictor
         self._batch_size = batch_size
         self._heuristic = predictor.policy != Policy()
+
+    @classmethod
+    def load(cls, *, use: ModelUse | str = ModelUse.LOCAL_RESEARCH) -> "DialectClassifier":
+        """Load the package-pinned portable CPU model offline (requires the portable extra).
+
+        Raises MISSING_ARTIFACT when this build has no approved default.
+        """
+        revision = _BUNDLED_REVISION
+        if revision is None:
+            raise LahjaError(
+                ErrorCode.MISSING_ARTIFACT,
+                "This build has no bundled classifier. Use from_artifact() with a trusted revision.",
+            )
+        resource = files("lahja").joinpath("_bundled")
+        if not resource.is_dir():
+            raise LahjaError(ErrorCode.MISSING_ARTIFACT, "Bundled classifier directory is missing.")
+        if isinstance(resource, Path):
+            return cls.from_artifact(resource, revision=revision, backend="portable", use=use)
+        # Python 3.11 cannot use resources.as_file() on a ZIP directory.
+        names = {"artifact.json", "parameters.npz", "vocabularies.json"}
+        if {entry.name for entry in resource.iterdir()} != names:
+            raise LahjaError(ErrorCode.INVALID_MANIFEST, "Unexpected bundled artifact inventory.")
+        with TemporaryDirectory() as directory:
+            folder = Path(directory)
+            for name in names:
+                (folder / name).write_bytes(resource.joinpath(name).read_bytes())
+            return cls.from_artifact(folder, revision=revision, backend="portable", use=use)
 
     @classmethod
     def from_artifact(
